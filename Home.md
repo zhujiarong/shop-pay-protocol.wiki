@@ -1,0 +1,181 @@
+# Webei Pay Protocol
+
+## Reference
+* Domain
+	* pay.webei.cn
+* Common Req Params
+	*  `timestamp` 时间戳
+	*  `signature` 签名
+	
+	
+
+#### Pay.Req 支付请求
+
+	router: /pay/order/shop
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+ `amount`   		 |string   | YES | 订单金额
+ `out_trade_no`   |string   | YES | 商户订单号
+ `buy_id`			 |int      |YES  |购买者微贝id
+ `channel_id`		 |int		 |YES  |商户微贝id
+ `brief`    		 |string   | YES | 订单简介
+ `type`    		 |int      |FALSE | 支付类型 0 成返回json，1 成功返回二维码base64图片,`default type = 0`
+
+
+#### Pay.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | `code=200`成功
+`appid`   		|string   | FALSE | 微信商户id
+`timestamp`   	|string   | FALSE |微信时间戳
+`nonce_str`   	|string   | FALSE | 微信随机字符
+`package`   		|string   | FALSE | 微信预付费id
+`sign_type`   	|string   | FALSE | 微信加密类型
+`pay_sign `   	|string   | FALSE | 微信签名
+`data`   	|string   | FALSE | 微信二维码支付图片的base64字符串，`type=1`的时候返回
+`err`   	|string   | FALSE | 错误信息
+
+
+#### Query.Req 查询商户余额
+
+	router: /pay/user/balance
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+`type`   		 		 |int   | YES | 0：可提现金额   1：冻结金额，默认为0
+
+
+#### Query.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`data`   	|string   | FALSE | 余额
+`err`   	|string   | FALSE | 错误信息
+
+
+#### Add.Req 添加商户
+
+	router: /pay/user/addchannel
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+`channel_name`   	 |string   | YES | 渠道商名称
+`channel_describe`   	 |string   | YES | 渠道商描述
+`channel_contacter`   	 |string   | YES | 渠道联系人
+`channel_contact_telphone`   	 |string   | YES | 联系人电话
+
+
+#### Add.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+
+
+#### Withdraw.Req 提现
+
+	router: /pay/withdraw
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+`amount`   		 |string   | YES | 订单金额
+
+
+#### Withdraw.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+
+#### Records.Req 提现记录
+
+	router: /pay/withdraw/records
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+`size`   		 |int   | FALSE | 请求条目数，默认为10条
+`page`   		 |int   | FALSE | 请求的页码，默认为第1页，最小为1
+
+
+#### Records.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+`totalpage`   	|int   | FALSE | 总页数
+`data`   	|UserCash   | FALSE | 提现记录
+
+
+#### UserCash:
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`amount`   	|float64   |YES | 提现金额
+`time`   	|string   |YES | 提现申请时间
+
+
+#### Unfreeze.Req 金额解冻
+
+	router: /pay/order/unfreeze
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`out_trade_no`   |string   | YES | 商户订单号
+
+
+#### Unfreeze.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+
+
+#### Refund.Req 退款
+
+	router: /pay/refund
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`out_trade_no`   |string   | YES | 商户订单号
+`amount`   		 |string   | YES | 订单金额
+
+
+#### Refund.Resp
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
