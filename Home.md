@@ -148,7 +148,7 @@ Field        | type         |Nec? | Describe
 
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
-`out_trade_no`   |string   | YES | 商户订单号
+`wx_trade_no`   |string   | YES | 微信订单号
 
 
 #### Unfreeze.Resp
@@ -168,7 +168,7 @@ Field        | type         |Nec? | Describe
 
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
-`out_trade_no`   |string   | YES | 商户订单号
+`wx_trade_no`   |string   | YES | 微信订单号
 `amount`   		 |string   | YES | 订单金额
 
 
