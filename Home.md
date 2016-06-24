@@ -72,10 +72,6 @@ Field        | type         |Nec? | Describe
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
 `channel_id`   		 |int   | YES | 商户微贝id
-`channel_name`   	 |string   | YES | 渠道商名称
-`channel_describe`   	 |string   | YES | 渠道商描述
-`channel_contacter`   	 |string   | YES | 渠道联系人
-`channel_contact_telphone`   	 |string   | YES | 联系人电话
 
 
 #### Add.Resp
