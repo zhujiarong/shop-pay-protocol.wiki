@@ -132,7 +132,11 @@ Field        | type         |Nec? | Describe
 
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
-`amount`   	|float64   |YES | 提现金额
+`total_fee`   	|float64  |YES | 提现总金额
+`poundage_fee`  |float64  |YES | 提现扣除的手续费
+`reality_fee`   |float64  |YES | 提现成功真实金额
+`account_id `   |int      |YES | account_id
+`account_msg`   |string   |YES | 打款账户的信息留存
 `time`   	|string   |YES | 提现申请时间
 
 
