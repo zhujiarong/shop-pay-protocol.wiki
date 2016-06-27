@@ -125,7 +125,7 @@ Field        | type         |Nec? | Describe
 `code`   	|string   |YES | 200:成功
 `err`   	|string   | FALSE | 错误信息
 `totalpage`   	|int   | FALSE | 总页数
-`data`   	|UserCash   | FALSE | 提现记录
+`data`   	|UserCash[]   | FALSE | 提现记录
 
 
 #### UserCash:
@@ -140,6 +140,39 @@ Field        | type         |Nec? | Describe
 `account_msg`   |string   |YES | 打款账户的信息留存
 `time`   	|string   |YES | 提现申请时间
 
+
+#### Records.Req 提现方式列表
+
+	router: /pay/withdraw/accounts
+	method: post
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+`size`   		 |int   | FALSE | 请求条目数，默认为10条
+`page`   		 |int   | FALSE | 请求的页码，默认为第1页，最小为1
+
+#### Records.Resp
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+`totalpage`   	|int   | FALSE | 总页数
+`data`   	|AccountInfo[]   | FALSE | 提现记录
+
+#### AccountInfo:
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`id`   	|int  |YES | account_id
+`bank_code`  |int  |YES | 银行编号
+`bank_company_name`   |string  |YES | 银行卡开卡公司名
+`bank_open_name`   |string      |YES | 个人银行卡开户名
+`bank_opening`   |string   |YES | 开户行
+`bank_account`   	|string   |YES | 银行账号 
+`wx_openid`   	|string   |YES | 微信openid
+`wx_nickname`   	|string   |YES | 微信昵称
 
 #### Unfreeze.Req 金额解冻
 
