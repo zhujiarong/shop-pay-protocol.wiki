@@ -91,7 +91,8 @@ Field        | type         |Nec? | Describe
 
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
-`channel_id`   		 |int   | YES | 商户微贝id
+`channel_id`   		 |int      | YES | 商户微贝id
+`account_id`   		 |int      | YES | 提现方式id
 `amount`   		 |string   | YES | 订单金额
 
 
