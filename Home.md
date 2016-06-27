@@ -141,6 +141,49 @@ Field        | type         |Nec? | Describe
 `time`   	|string   |YES | 提现申请时间
 
 
+#### Records.Req 增加提现方式
+
+	router: /pay/withdraw/account/add
+	method: post
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+`bank_code`   		 |string   | FALSE | 银行编号
+`bank_company_name`  |string   | FALSE | 银行卡开卡公司名
+`bank_open_name`     |string   | FALSE | 个人银行卡开户名
+`bank_opening`       |string   | FALSE | 开户行
+`bank_account`   	 |string   | FALSE | 银行账号 
+`wx_openid`   		 |string   | FALSE | 微信openid
+`wx_nickname`        |string   | FALSE | 微信昵称
+
+#### Records.Resp
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+`data`   	|int      | FALSE | 添加成功的提现方式的account_id
+
+
+#### Records.Req 删除提现方式
+
+	router: /pay/withdraw/account/delete
+	method: post
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+
+#### Records.Resp
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+`data`   	|int      | FALSE | 被删除的提现方式account_id
+
+
 #### Records.Req 提现方式列表
 
 	router: /pay/withdraw/accounts
