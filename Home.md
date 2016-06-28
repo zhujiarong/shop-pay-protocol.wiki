@@ -149,7 +149,7 @@ Field        | type         |Nec? | Describe
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
 `channel_id`   		 |int   | YES | 商户微贝id
-`bank_code`   		 |string   | FALSE | 银行编号
+`bank_code`   		 |int   | FALSE | 银行编号
 `bank_company_name`  |string   | FALSE | 银行卡开卡公司名
 `bank_open_name`     |string   | FALSE | 个人银行卡开户名
 `bank_opening`       |string   | FALSE | 开户行
