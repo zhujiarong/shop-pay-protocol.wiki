@@ -83,6 +83,44 @@ Field        | type         |Nec? | Describe
 `err`   	|string   | FALSE | 错误信息
 
 
+#### Recent.Req 获取最近7天信息
+
+	router: /pay/user/recent
+	method: post
+
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`channel_id`   		 |int   | YES | 商户微贝id
+
+
+#### Add.Resp
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+`data`   	|RecentInfo   | FALSE | 错误信息
+
+####  RecentInfo
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`recent_cash`   	|float64   |YES | 商户7天的提现收入
+`channel_cash`   	|float64   |YES | 商户可提现余额
+`channel_uncash`   	|float64   |YES | 商户不可提现余额
+`orders`   	        |OrderInfo[]   | FALSE | 错误信息
+
+####  OrderInfo
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`trade_number `   	|string   |YES | 支付订单号
+`extend_number `   	|string   |YES | 电商订单号
+`wx_out_trade_no `   	|string   | YES | 微信订单号
+`amount `   	|float64   |YES |金额
+`time `   	|string   |YES | 订单支付成功日期
+
 #### Withdraw.Req 提现
 
 	router: /pay/withdraw
