@@ -187,13 +187,14 @@ Field        | type         |Nec? | Describe
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
 `channel_id`   		 |int   | YES | 商户微贝id
-`bank_code`   		 |int   | FALSE | 银行编号
+`bank_code`   		 |string   | FALSE | 银行编号
 `bank_company_name`  |string   | FALSE | 银行卡开卡公司名
 `bank_open_name`     |string   | FALSE | 个人银行卡开户名
 `bank_opening`       |string   | FALSE | 开户行
 `bank_account`   	 |string   | FALSE | 银行账号 
 `wx_openid`   		 |string   | FALSE | 微信openid
 `wx_nickname`        |string   | FALSE | 微信昵称
+`account_state`        |int   | FALSE | 类型 默认 0 微信，1 个人银行 2 公司对公
 
 #### Records.Resp
 
@@ -211,7 +212,7 @@ Field        | type         |Nec? | Describe
 
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
-`channel_id`   		 |int   | YES | 商户微贝id
+`account_id`   		 |int   | YES | 提现方式id
 
 #### Records.Resp
 
@@ -222,6 +223,22 @@ Field        | type         |Nec? | Describe
 `data`   	|int      | FALSE | 被删除的提现方式account_id
 
 
+#### Records.Req 认证提现方式
+
+	router: /pay/withdraw/account/certify
+	method: post
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`account_id`   		 |int   | YES | 提现方式id
+
+#### Records.Resp
+
+Field        | type         |Nec? | Describe
+-------------|---------|-----|---------
+`code`   	|string   |YES | 200:成功
+`err`   	|string   | FALSE | 错误信息
+
 #### Records.Req 提现方式列表
 
 	router: /pay/withdraw/accounts
@@ -230,6 +247,7 @@ Field        | type         |Nec? | Describe
 Field        | type         |Nec? | Describe
 -------------|---------|-----|---------
 `channel_id`   		 |int   | YES | 商户微贝id
+`type`   		 |int   | YES | 默认 0:全部; 1:返回通过认证
 `size`   		 |int   | FALSE | 请求条目数，默认为10条
 `page`   		 |int   | FALSE | 请求的页码，默认为第1页，最小为1
 
